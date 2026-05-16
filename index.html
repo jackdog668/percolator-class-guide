@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tonight: Landing Page → Live Website | The Percolator</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,700;1,9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0D;--card:#12131A;--card2:#1A1B24;
+  --green:#40FF78;--gold:#FFDB40;--purple:#7A30FF;--blue:#00C8FF;--red:#FF4057;
+  --white:#F0F2F5;--muted:rgba(240,242,245,.5);--border:rgba(240,242,245,.08);
+  --font:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --serif:'Fraunces',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--white);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+
+/* Sticky scroll progress bar */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--gold),var(--green));z-index:9999;transition:width .12s linear;box-shadow:0 0 8px rgba(64,255,120,.4)}
+
+/* ───── HERO ───── */
+.hero{text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(64,255,120,.1) 0%,transparent 60%);pointer-events:none}
+.hero-badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:inline-block}
+.hero-week{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:block}
+.hero h1{font-family:var(--serif);font-weight:900;font-optical-sizing:auto;font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.025em;max-width:820px;margin:0 auto 22px}
+.hero h1 span{color:var(--green);font-style:italic}
+.hero-sub{font-size:clamp(.95rem,2.5vw,1.1rem);color:rgba(240,242,245,.72);max-width:640px;margin:0 auto 18px;line-height:1.65}
+.hero-quote{font-family:var(--serif);font-style:italic;font-weight:600;font-size:.85rem;color:var(--gold);margin:18px auto 26px}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:.58rem;padding:5px 14px;letter-spacing:.1em;border:1px solid;text-transform:uppercase}
+.p-g{color:var(--green);border-color:rgba(64,255,120,.28);background:rgba(64,255,120,.06)}
+.p-y{color:var(--gold);border-color:rgba(255,219,64,.28);background:rgba(255,219,64,.06)}
+.p-p{color:var(--purple);border-color:rgba(122,48,255,.28);background:rgba(122,48,255,.06)}
+
+.wrap{max-width:820px;margin:0 auto;padding:0 24px 80px}
+
+/* ───── SECTION CARDS ───── */
+.sc{background:var(--card);border:1px solid var(--border);margin-bottom:24px;overflow:hidden}
+.sc-label{font-family:var(--mono);font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;padding:16px 22px 0}
+.sl-g{color:var(--green)} .sl-b{color:var(--blue)} .sl-y{color:var(--gold)} .sl-p{color:var(--purple)} .sl-r{color:var(--red)}
+.sc-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,3vw,1.8rem);line-height:1.15;letter-spacing:-.015em;padding:8px 22px 0;position:relative;display:inline-block;margin-left:0}
+.sc-title-wrap{padding:8px 22px 0}
+.sc-title-wrap .sc-title{padding:0;display:inline-block}
+.sc-title-wrap .sc-title::after{content:'';display:block;height:2px;width:0;background:var(--green);margin-top:8px;transition:width .9s cubic-bezier(.4,0,.2,1) .25s}
+.reveal.in .sc-title-wrap .sc-title::after{width:64px}
+.sc-body{padding:16px 22px 24px;font-size:.95rem;color:rgba(240,242,245,.78);line-height:1.75}
+.sc-body p{margin-bottom:12px}
+.sc-body p:last-child{margin-bottom:0}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ───── CHECKLIST ───── */
+.checklist{list-style:none;padding:0;margin:14px 0}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.checklist li:last-child{border:none}
+.check-icon{color:var(--green);flex-shrink:0;margin-top:3px;font-weight:700}
+
+/* ───── PROMPTS ───── */
+.prompt{margin:14px 0;border:1px solid rgba(122,48,255,.22);overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.prompt:hover{transform:translateY(-2px);border-color:rgba(122,48,255,.5);box-shadow:0 10px 28px rgba(122,48,255,.1)}
+.prompt-head{background:rgba(122,48,255,.1);padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.prompt-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+.prompt-copy{font-family:var(--mono);font-size:.55rem;padding:5px 12px;background:rgba(122,48,255,.14);color:var(--purple);border:1px solid rgba(122,48,255,.28);cursor:pointer;transition:all .15s;letter-spacing:.06em}
+.prompt-copy:hover{background:rgba(122,48,255,.28)}
+.prompt-copy.ok{background:var(--purple);color:var(--white)}
+.prompt-body{padding:16px;background:var(--card2);font-family:var(--mono);font-size:.74rem;line-height:1.85;white-space:pre-wrap;color:rgba(240,242,245,.82)}
+
+/* ───── CALLOUTS ───── */
+.callout{padding:16px 20px;margin:14px 0;border-left:4px solid;font-size:.88rem;color:rgba(240,242,245,.78);line-height:1.7}
+.co-g{background:rgba(64,255,120,.04);border-color:var(--green)}
+.co-y{background:rgba(255,219,64,.04);border-color:var(--gold)}
+.co-p{background:rgba(122,48,255,.04);border-color:var(--purple)}
+.co-b{background:rgba(0,200,255,.04);border-color:var(--blue)}
+.co-r{background:rgba(255,64,87,.04);border-color:var(--red)}
+.callout code{font-family:var(--mono);background:rgba(122,48,255,.14);color:var(--purple);padding:1px 6px;font-size:.78rem}
+.sc-body code{font-family:var(--mono);background:rgba(122,48,255,.14);color:var(--purple);padding:1px 6px;font-size:.8rem}
+
+/* ───── HORIZONTAL TIMELINE (Section 1 remix) ───── */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:30px 6px 14px;margin:16px 0 8px;--progress:0}
+.timeline::before{content:'';position:absolute;top:54px;left:10%;right:10%;height:2px;background:rgba(64,255,120,.14);z-index:0}
+.timeline::after{content:'';position:absolute;top:54px;left:10%;height:2px;background:linear-gradient(90deg,var(--green),var(--gold));width:calc((100% - 20%) * var(--progress));transition:width 1.6s cubic-bezier(.4,0,.2,1) .2s;z-index:0;box-shadow:0 0 12px rgba(64,255,120,.4)}
+.tl-item{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;padding:0 4px}
+.tl-num{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--green);line-height:.85;background:var(--card);padding:6px 8px;letter-spacing:-.04em}
+.tl-title{font-weight:700;font-size:.82rem;margin-top:14px;color:var(--white);letter-spacing:-.005em}
+.tl-desc{font-size:.74rem;color:var(--muted);margin-top:6px;line-height:1.55}
+.tl-desc strong{color:rgba(240,242,245,.85);font-weight:600}
+.tl-desc code{font-family:var(--mono);background:rgba(122,48,255,.14);color:var(--purple);padding:1px 5px;font-size:.68rem}
+@media(max-width:720px){
+  .timeline{grid-template-columns:1fr;gap:18px;padding:14px 0}
+  .timeline::before,.timeline::after{display:none}
+  .tl-item{flex-direction:row;align-items:flex-start;text-align:left;gap:16px;border-left:2px solid rgba(64,255,120,.18);padding:6px 0 6px 14px}
+  .tl-num{padding:0;flex-shrink:0;min-width:62px}
+  .tl-title{margin-top:0}
+}
+
+/* ───── COMPARE (Section 2 + Money) ───── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0;border:1px solid var(--border);overflow:hidden}
+.compare-col{padding:20px;position:relative;transition:background .25s ease}
+.compare-col:first-child{border-right:1px solid var(--border)}
+.compare-col:hover{background:rgba(255,255,255,.015)}
+.compare-head{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.ch-r{color:var(--red)} .ch-g{color:var(--green)} .ch-b{color:var(--blue)}
+.compare-item{font-size:.82rem;color:rgba(240,242,245,.75);padding:4px 0;line-height:1.6}
+.compare-item code{font-family:var(--mono);background:rgba(122,48,255,.14);color:var(--purple);padding:1px 5px;font-size:.74rem}
+
+/* Giant A/B letters for Section 2 */
+.big-ab{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(4rem,11vw,7rem);line-height:.78;float:left;margin:2px 16px 0 0;letter-spacing:-.05em}
+.big-ab.a{color:var(--green)}
+.big-ab.b{color:var(--blue)}
+@media(max-width:500px){.compare{grid-template-columns:1fr}.compare-col:first-child{border-right:none;border-bottom:1px solid var(--border)}}
+
+/* ───── PROMPT SECTIONS (Section 3 numerals) ───── */
+.prompt-section{position:relative;padding:28px 0 8px;margin-top:8px}
+.prompt-section h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1.3rem,3vw,1.7rem);color:var(--white);margin:0 0 4px;letter-spacing:-.015em;position:relative;z-index:1}
+.prompt-section h3 em{color:var(--green);font-style:italic;font-weight:900}
+.numeral{position:absolute;top:-8px;right:-4px;font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(5rem,14vw,9rem);line-height:.78;color:rgba(64,255,120,.07);z-index:0;pointer-events:none;user-select:none;letter-spacing:-.05em}
+.prompt-section p:first-of-type{position:relative;z-index:1}
+
+/* ───── PULL QUOTES ───── */
+.pullquote{padding:60px 24px;text-align:center;position:relative;margin:8px 0}
+.pullquote::before{content:'\201C';display:block;font-family:var(--serif);font-style:italic;font-weight:900;font-size:5rem;color:var(--green);line-height:.6;margin-bottom:14px;opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.pullquote.in::before{opacity:.5;transform:translateY(0)}
+.pullquote-text{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1.5rem,4.2vw,2.4rem);line-height:1.25;letter-spacing:-.015em;max-width:680px;margin:0 auto;color:var(--white);opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.6,.2,1) .25s,transform .8s cubic-bezier(.2,.6,.2,1) .25s}
+.pullquote.in .pullquote-text{opacity:1;transform:translateY(0)}
+.pullquote-text span{color:var(--green)}
+.pullquote-attr{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-top:20px;display:block;opacity:0;transition:opacity .6s ease .55s}
+.pullquote.in .pullquote-attr{opacity:1}
+
+/* ───── VOCAB GRID + DIVIDER ───── */
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0}
+.vc{background:var(--card2);border:1px solid var(--border);padding:16px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.vc:hover{transform:translateY(-2px);border-color:rgba(64,255,120,.35);box-shadow:0 8px 24px rgba(64,255,120,.08)}
+.vc-term{font-weight:700;font-size:.86rem;color:var(--green);margin-bottom:4px}
+.vc-def{font-size:.78rem;color:rgba(240,242,245,.75);margin-bottom:5px;line-height:1.6}
+.vc-meta{font-size:.68rem;color:var(--gold);font-style:italic}
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(64,255,120,.22),transparent);margin:28px 0}
+
+/* ───── STEP HOVER (legacy steps if reused) ───── */
+.steps{margin:14px 0}
+.step{display:grid;grid-template-columns:44px 1fr;margin-bottom:8px;border:1px solid var(--border);overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.step:hover{transform:translateY(-2px);border-color:rgba(64,255,120,.3);box-shadow:0 8px 22px rgba(64,255,120,.06)}
+.step-n{background:var(--card);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:900;font-size:1rem;color:var(--green)}
+.step-body{padding:14px 16px;background:var(--card2)}
+.step-title{font-weight:700;font-size:.9rem;margin-bottom:3px}
+.step-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+.step-desc code{font-family:var(--mono);background:rgba(122,48,255,.14);color:var(--purple);padding:1px 6px;font-size:.74rem}
+
+/* ───── CTA + FOOTER ───── */
+.cta{background:var(--card);border:1px solid rgba(64,255,120,.22);padding:30px 24px;text-align:center;margin:28px 0;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(64,255,120,.06),transparent 70%);pointer-events:none}
+.cta-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,3.5vw,1.6rem);margin-bottom:8px;letter-spacing:-.01em;position:relative}
+.cta-body{font-size:.9rem;color:var(--muted);margin-bottom:16px;line-height:1.65;position:relative}
+.cta-btn{display:inline-block;padding:12px 28px;background:var(--green);color:var(--bg);font-family:var(--font);font-weight:700;font-size:.88rem;letter-spacing:.01em;position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(64,255,120,.3)}
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-family:var(--mono);font-size:.62rem;color:var(--muted)}
+
+/* ───── TOAST ───── */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--bg);font-family:var(--mono);font-size:.66rem;font-weight:700;padding:10px 22px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;letter-spacing:.08em}
+#toast.show{opacity:1}
+
+/* ───── Q&A ───── */
+.qa{margin:14px 0}
+.qa-intro{font-size:.88rem;color:rgba(240,242,245,.72);line-height:1.7;margin-bottom:14px;padding:12px 16px;background:rgba(64,255,120,.04);border-left:3px solid var(--green)}
+.qa-item{background:var(--card2);border:1px solid var(--border);padding:16px 18px;margin-bottom:10px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.qa-item:hover{transform:translateY(-2px);border-color:rgba(64,255,120,.32);box-shadow:0 8px 22px rgba(64,255,120,.06)}
+.qa-item.open{border-color:rgba(64,255,120,.34)}
+.qa-q{display:flex;gap:12px;font-size:.92rem;font-weight:600;line-height:1.55;margin-bottom:12px;color:var(--white)}
+.qa-num{font-family:var(--serif);font-style:italic;font-weight:900;color:var(--green);font-size:1.05rem;letter-spacing:.02em;flex-shrink:0;padding-top:1px;min-width:34px}
+.qa-toggle{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;background:rgba(64,255,120,.08);color:var(--green);border:1px solid rgba(64,255,120,.28);cursor:pointer;transition:all .15s}
+.qa-toggle:hover{background:rgba(64,255,120,.2)}
+.qa-toggle.open{background:var(--green);color:var(--bg);border-color:var(--green)}
+.qa-a{display:none;margin-top:14px;padding:14px 16px;background:rgba(64,255,120,.05);border-left:3px solid var(--green);font-size:.86rem;color:rgba(240,242,245,.82);line-height:1.7}
+.qa-a code{font-family:var(--mono);background:rgba(122,48,255,.14);color:var(--purple);padding:1px 6px;font-size:.78rem}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.qa-a.open{display:block;animation:fu .25s ease}
+
+.hw{background:linear-gradient(135deg,rgba(255,219,64,.06),rgba(64,255,120,.04));border:1px solid rgba(255,219,64,.22);padding:20px 22px;margin-top:22px}
+.hw-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.hw-list{list-style:none;padding:0;margin:0}
+.hw-list li{padding:10px 0;font-size:.88rem;line-height:1.6;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid rgba(240,242,245,.05);color:rgba(240,242,245,.88)}
+.hw-list li:last-child{border:none}
+.hw-list li::before{content:'☐';color:var(--gold);flex-shrink:0;font-size:1.1rem;line-height:1.2}
+
+@media(max-width:600px){
+  .hero{padding:48px 18px 36px}
+  .wrap{padding:0 16px 50px}
+  .vg{grid-template-columns:1fr}
+  .pullquote{padding:42px 18px}
+}
+
+/* ───── Reduced motion ───── */
+@media(prefers-reduced-motion:reduce){
+  .reveal,.pullquote::before,.pullquote-text,.pullquote-attr{opacity:1!important;transform:none!important;transition:none!important}
+  .timeline::after{transition:none!important}
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+
+<div class="hero">
+  <div class="hero-badge">🧪 The Percolator · Tonight's Build</div>
+  <span class="hero-week">Pivot Night · Landing → Live Website</span>
+  <h1>Landing Page → <span>Live Website</span></h1>
+  <p class="hero-sub">Tonight we take whatever HTML you got and put it on the internet. Real URL. Real deploy. Then we bolt on the four things every site needs: booking, email capture, portfolio, link hub. AI does the heavy lifting. You direct.</p>
+  <p class="hero-quote">"Build it. Commit it. Deploy it. Repeat."</p>
+  <div class="pills"><span class="pill p-g">2 Hours</span><span class="pill p-y">7PM CST</span><span class="pill p-p">Ship: Live URL + 4 Features</span></div>
+</div>
+
+<div class="wrap">
+
+<!-- ───── SECTION 1: GRIND — horizontal timeline ───── -->
+<div class="sc reveal">
+  <div class="sc-label sl-y">🔨 GRIND (25 min)</div>
+  <div class="sc-title-wrap"><div class="sc-title">GitHub → Vercel → Live URL (No Tutorials, Just Click)</div></div>
+  <div class="sc-body">
+    <p>You already got an HTML file. Tonight that file becomes a website with a real link you can text your mama. We're doing it the manual way first so you <em>see</em> what's happening, then you'll never have to think about it again.</p>
+
+    <div class="callout co-b"><strong>The whole flow in one breath:</strong> Make a folder on GitHub (called a repo), drag your HTML in, rename it to <code>index.html</code>, point Vercel at it, click deploy. That's it. That's the website.</div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-num">01</div>
+        <div class="tl-title">New GitHub Repo</div>
+        <div class="tl-desc">Go to <strong>github.com</strong> → click <strong>New</strong>. Name it <code>my-site</code>, set <strong>Public</strong>, check "Add README." Create.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">02</div>
+        <div class="tl-title">Upload HTML</div>
+        <div class="tl-desc">In the repo: <strong>Add file → Upload files</strong>. Drag your HTML in. <strong>Commit changes</strong>. Done.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">03</div>
+        <div class="tl-title">Rename to index.html</div>
+        <div class="tl-desc">Click the file → <strong>pencil</strong> icon. Rename to <code>index.html</code> exactly. <strong>Commit changes</strong>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">04</div>
+        <div class="tl-title">Connect Vercel</div>
+        <div class="tl-desc">Go to <strong>vercel.com</strong>, log in with GitHub. <strong>Add New → Project</strong>. Find repo, <strong>Import</strong>, <strong>Deploy</strong>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">05</div>
+        <div class="tl-title">Live URL</div>
+        <div class="tl-desc">~30 seconds. Vercel hands you <code>yoursite.vercel.app</code>. You're live. Screenshot. Post in Skool.</div>
+      </div>
+    </div>
+
+    <div class="callout co-g"><strong>Why we're not using GitHub Desktop or terminal tonight:</strong> the upload-and-rename move on github.com works 100% of the time. Zero install. Once you understand the rhythm, the fancier tools make sense. Tonight we ship.</div>
+  </div>
+</div>
+
+<!-- ───── SECTION 2: BUILD — giant A/B letters ───── -->
+<div class="sc reveal">
+  <div class="sc-label sl-p">🤖 BUILD (15 min)</div>
+  <div class="sc-title-wrap"><div class="sc-title">Now Connect AI to Your Repo (So Edits Don't Suck)</div></div>
+  <div class="sc-body">
+    <p>Your site is live. But every time you want to change something, going back to github.com and clicking edit is annoying. Tonight we set up two ways to let Claude or Codex do the edits FOR you.</p>
+
+    <div class="compare">
+      <div class="compare-col">
+        <span class="big-ab a">A</span>
+        <div class="compare-head ch-g">Clone + Edit (Easier)</div>
+        <div class="compare-item">→ Install <strong>GitHub Desktop</strong> (free, GUI app)</div>
+        <div class="compare-item">→ Click <strong>Clone Repository</strong>, pick yours</div>
+        <div class="compare-item">→ Now the folder is on your computer</div>
+        <div class="compare-item">→ Open <code>index.html</code> in Claude, ask it to edit</div>
+        <div class="compare-item">→ Save, <strong>Commit</strong>, then <strong>Push</strong></div>
+        <div class="compare-item">→ Vercel auto-redeploys in ~20s</div>
+      </div>
+      <div class="compare-col">
+        <span class="big-ab b">B</span>
+        <div class="compare-head ch-b">Claude Code on Repo (Power Move)</div>
+        <div class="compare-item">→ Install <strong>Claude Code</strong> (Week 4 deep dive)</div>
+        <div class="compare-item">→ Open a terminal inside your cloned repo</div>
+        <div class="compare-item">→ Type <code>claude</code> to start it</div>
+        <div class="compare-item">→ Tell it what to change in plain English</div>
+        <div class="compare-item">→ It edits, you review, you push</div>
+        <div class="compare-item">→ Same auto-deploy on Vercel</div>
+      </div>
+    </div>
+
+    <div class="callout co-p"><strong>Tonight we're using Option A.</strong> Clone the repo with GitHub Desktop, open the file in Claude on the web (or desktop app), paste the prompts below, save, push. Week 4 we go deeper into Claude Code.</div>
+  </div>
+</div>
+
+<!-- ───── PULL QUOTE 1 ───── -->
+<div class="pullquote reveal">
+  <div class="pullquote-text">Build it. Commit it. Deploy it. <span>Repeat.</span></div>
+  <span class="pullquote-attr">— The Percolator Loop</span>
+</div>
+
+<!-- ───── SECTION 3: 4 PROMPTS — numeral watermarks ───── -->
+<div class="sc reveal">
+  <div class="sc-label sl-g">⚡ BUILD (60 min)</div>
+  <div class="sc-title-wrap"><div class="sc-title">The 4 Sections Every Website Needs (Copy. Paste. Ship.)</div></div>
+  <div class="sc-body">
+    <p>Now we add what turns a landing page into a real website. Four sections. Four prompts. Each one is "give Claude your current HTML, paste the prompt, Claude rewrites the page with the new section added." Save the file. Push. Live.</p>
+
+    <div class="callout co-y"><strong>How to use these prompts:</strong> Open Claude. Paste your full current <code>index.html</code> as the first message. Then paste the prompt for the feature you want. Claude returns the full updated HTML. Replace your file. Push. Done.</div>
+
+    <!-- 01 BOOKING -->
+    <div class="prompt-section">
+      <div class="numeral">01</div>
+      <h3><em>Booking</em> <span style="opacity:.4;font-size:.7em">— 5 min</span></h3>
+      <p>The simple way to let people book a call without writing any backend code. We use a third-party booking tool (<strong>Cal.com</strong> is free and clean) that connects to your Google Calendar. Then we just stick a button on your site that opens it.</p>
+
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span> Sign up at <strong>cal.com</strong> (free)</li>
+        <li><span class="check-icon">✓</span> Connect your Google Calendar in their settings</li>
+        <li><span class="check-icon">✓</span> Set your availability and event types (30 min discovery call, etc.)</li>
+        <li><span class="check-icon">✓</span> Copy your booking link (looks like <code>cal.com/yourname/30min</code>)</li>
+        <li><span class="check-icon">✓</span> Paste it into the prompt below where it says <code>[BOOKING_LINK]</code></li>
+      </ul>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-label">🪄 Prompt 1 · Booking Section</span><button class="prompt-copy" onclick="copyPrompt(this)">COPY</button></div>
+        <div class="prompt-body">You are editing my existing index.html landing page. I'm pasting the full current HTML above this prompt. Add a new "Book a Call" section directly above the footer with:
+
+1. A section heading "Book a Call" or similar
+2. A short 1-sentence subhead that tells visitors what they'll get from booking
+3. A primary CTA button labeled "Book Your Call" that opens [BOOKING_LINK] in a new tab (target="_blank" rel="noopener")
+4. The button must match the existing site's primary button styling (same color, padding, font, hover state)
+5. Center the section content with a max-width of 600px for readability
+
+Do not change any other section. Keep all current HTML, CSS, and JS intact. Output the FULL updated index.html, ready to paste in and save.</div>
+      </div>
+
+      <div class="callout co-b"><strong>Going advanced later?</strong> Cal.com has an embed option (the booking calendar shows up directly on your site, no new tab). For tonight, the button approach is cleaner and faster.</div>
+    </div>
+
+    <!-- 02 EMAIL -->
+    <div class="prompt-section">
+      <div class="numeral">02</div>
+      <h3><em>Email Capture</em> <span style="opacity:.4;font-size:.7em">— 5 min</span></h3>
+      <p>Every visitor who doesn't book a call is still a potential lead. You need their email. <strong>Tally</strong> is the easiest form tool out there. Free plan is generous. Sign up, build a 1-field form (just email), grab the embed code, paste it into the prompt.</p>
+
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span> Sign up at <strong>tally.so</strong> (free)</li>
+        <li><span class="check-icon">✓</span> Click <strong>Create new form</strong></li>
+        <li><span class="check-icon">✓</span> Add one Email field and a Submit button (delete everything else)</li>
+        <li><span class="check-icon">✓</span> Click <strong>Share</strong> → <strong>Embed</strong> → copy the form ID from the URL (the part after <code>/embed/</code>)</li>
+        <li><span class="check-icon">✓</span> Paste the form ID into the prompt below where it says <code>[FORM_ID]</code></li>
+      </ul>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-label">🪄 Prompt 2 · Email Capture (Tally)</span><button class="prompt-copy" onclick="copyPrompt(this)">COPY</button></div>
+        <div class="prompt-body">You are editing my existing index.html landing page. I'm pasting the full current HTML above this prompt. Add a new "Stay in the Loop" section directly above the footer with:
+
+1. A short heading like "Stay in the Loop" or "Join the List"
+2. A 1-sentence subhead telling visitors what they'll get if they subscribe
+3. An embedded Tally form using this exact embed pattern:
+
+&lt;iframe data-tally-src="https://tally.so/embed/[FORM_ID]?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="150" frameborder="0" marginheight="0" marginwidth="0" title="Subscribe"&gt;&lt;/iframe&gt;
+
+4. Add the Tally embed script tag right before the closing &lt;/body&gt; tag:
+
+&lt;script src="https://tally.so/widgets/embed.js"&gt;&lt;/script&gt;
+
+5. Center the section with a max-width of 500px
+6. Match the existing site's section styling (background, padding, typography)
+
+Keep all other sections intact. Output the FULL updated index.html.</div>
+      </div>
+    </div>
+
+    <!-- 03 PORTFOLIO -->
+    <div class="prompt-section">
+      <div class="numeral">03</div>
+      <h3><em>Portfolio Grid</em> <span style="opacity:.4;font-size:.7em">— 5 min</span></h3>
+      <p>The proof section. A clean grid of 3 to 6 project cards. Each card has a title, a short blurb, and a link to the live project. If you don't have images yet, use colored placeholder blocks. Update them later.</p>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-label">🪄 Prompt 3 · Portfolio Section</span><button class="prompt-copy" onclick="copyPrompt(this)">COPY</button></div>
+        <div class="prompt-body">You are editing my existing index.html landing page. I'm pasting the full current HTML above this prompt. Add a new "Work" or "Portfolio" section directly above the footer with:
+
+1. A section heading "My Work" (or "Projects" or "Portfolio")
+2. A 1-sentence subhead
+3. A responsive CSS Grid of project cards using:
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+   gap: 20px;
+4. Create 3 placeholder project cards. Each card has:
+   - A colored top section (use a gradient or solid accent color from the site) acting as an image placeholder
+   - A project title
+   - A 1 to 2 sentence description
+   - A "View Project" link button
+5. Cards stack vertically on screens below 600px wide
+6. Match the existing site's card styling, borders, and color palette
+7. Add a subtle hover effect on each card (slight lift or border glow)
+
+Make all placeholder copy realistic and easy for me to find and edit later. Keep all other sections intact. Output the FULL updated index.html.</div>
+      </div>
+    </div>
+
+    <!-- 04 BEACONS -->
+    <div class="prompt-section">
+      <div class="numeral">04</div>
+      <h3><em>Beacons Link Hub</em> <span style="opacity:.4;font-size:.7em">— 5 min</span></h3>
+      <p>Your Beacons is where you keep ALL your stuff: socials, courses, freebies, affiliate links. Your website doesn't need to fit everything. It just needs one prominent button that says "everything else is over here."</p>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-label">🪄 Prompt 4 · Beacons CTA</span><button class="prompt-copy" onclick="copyPrompt(this)">COPY</button></div>
+        <div class="prompt-body">You are editing my existing index.html landing page. I'm pasting the full current HTML above this prompt. Add a "Find Me Everywhere" section directly above the footer with:
+
+1. A heading like "Find Me Everywhere" or "All My Links"
+2. A 1-sentence subhead saying something like "Socials, freebies, and what I'm building"
+3. A large prominent CTA button labeled "Visit My Link Hub" linking to [BEACONS_URL] in a new tab
+4. Style the button bigger and bolder than the rest of the buttons on the page (this is the standout CTA)
+5. Center the whole section
+6. Match existing site styling for spacing, fonts, and color palette
+
+Keep all other sections intact. Output the FULL updated index.html.</div>
+      </div>
+    </div>
+
+    <div class="callout co-g"><strong>The clean stacking order from top to bottom:</strong> Hero → About/Services → Portfolio → Booking → Email Capture → Beacons → Footer. That's a complete personal brand site. Built tonight. From a single HTML file.</div>
+
+  </div>
+</div>
+
+<!-- ───── SECTION 4: MONEY ───── -->
+<div class="sc reveal">
+  <div class="sc-label sl-r">💸 THE MONEY QUESTION</div>
+  <div class="sc-title-wrap"><div class="sc-title">Stripe vs PayPal (Why We're Skipping It Tonight)</div></div>
+  <div class="sc-body">
+    <p>If you're already thinking "but how do I take payments?" hold up. We're skipping Stripe and PayPal tonight on purpose. Here's the deal:</p>
+
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-head ch-g">Stripe (When You're Ready)</div>
+        <div class="compare-item">→ <strong>Payment Links</strong> = no-code (literally just a URL)</div>
+        <div class="compare-item">→ Generate in dashboard, paste as button link</div>
+        <div class="compare-item">→ Hosted checkout page handles cards, Apple Pay, Google Pay</div>
+        <div class="compare-item">→ Clean docs, real API when you outgrow links</div>
+        <div class="compare-item">→ Best move 9 times out of 10</div>
+      </div>
+      <div class="compare-col">
+        <div class="compare-head ch-r">PayPal (Save for Later)</div>
+        <div class="compare-item">→ Merchant account approval flow is a maze</div>
+        <div class="compare-item">→ Heavier SDK if you go beyond a basic button</div>
+        <div class="compare-item">→ Random account freezes are real</div>
+        <div class="compare-item">→ Only use it if your audience demands PayPal specifically</div>
+      </div>
+    </div>
+
+    <div class="callout co-r"><strong>The play:</strong> If you need to take money this week, sign up for Stripe, create a Payment Link, and wrap it in a button on your site. That's the whole integration. We'll do a proper Stripe walkthrough in a future session when we get into selling digital products and services.</div>
+  </div>
+</div>
+
+<!-- ───── PULL QUOTE 2 ───── -->
+<div class="pullquote reveal">
+  <div class="pullquote-text">The win is <span>the URL.</span></div>
+  <span class="pullquote-attr">— Ship Check, Tonight</span>
+</div>
+
+<!-- ───── SECTION 5: SHIP ───── -->
+<div class="sc reveal">
+  <div class="sc-label sl-b">🎯 SHIP (15 min)</div>
+  <div class="sc-title-wrap"><div class="sc-title">Demo Time: One Live Link Per Student</div></div>
+  <div class="sc-body">
+    <p>The last block of the session is the ship check. Every student drops their live Vercel URL in Skool. Doesn't matter if you only got the booking section in tonight. Doesn't matter if your portfolio is still placeholder text. The win is the URL.</p>
+
+    <ul class="checklist">
+      <li><span class="check-icon">✓</span> Your file is named <code>index.html</code> exactly</li>
+      <li><span class="check-icon">✓</span> Your repo is public on GitHub</li>
+      <li><span class="check-icon">✓</span> Vercel shows "Ready" with a green checkmark</li>
+      <li><span class="check-icon">✓</span> The live URL opens your site (not a 404)</li>
+      <li><span class="check-icon">✓</span> At least one of the four sections is added</li>
+      <li><span class="check-icon">✓</span> URL posted in Skool with a screenshot</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ───── SECTION 6: Q&A ───── -->
+<div class="sc reveal">
+  <div class="sc-label sl-g">📚 Q&A LOCK-IN</div>
+  <div class="sc-title-wrap"><div class="sc-title">Make Sure It Stuck</div></div>
+  <div class="sc-body">
+    <div class="qa-intro">If you can't answer these out loud right now, go back and rewatch the section. These are the questions that prove you actually understand the deploy flow.</div>
+
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-num">Q1.</span> Why does the HTML file have to be named index.html?</div>
+        <button class="qa-toggle" onclick="qaToggle(this)">Show Answer</button>
+        <div class="qa-a">Because Vercel (and basically every web server on Earth) is wired to look for <code>index.html</code> as the homepage of any folder. If your file is named <code>landing-page.html</code>, the homepage loads as a 404. Name it <code>index.html</code> and the homepage just works.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-num">Q2.</span> What's the difference between GitHub and Vercel?</div>
+        <button class="qa-toggle" onclick="qaToggle(this)">Show Answer</button>
+        <div class="qa-a">GitHub stores your code. Vercel turns that code into a live website with a real URL. Think of GitHub as the warehouse where your files live, and Vercel as the storefront that shows your files to the public. Vercel watches GitHub for changes and auto-redeploys every time you push.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-num">Q3.</span> What does "commit" mean and what does "push" mean?</div>
+        <button class="qa-toggle" onclick="qaToggle(this)">Show Answer</button>
+        <div class="qa-a">A <strong>commit</strong> is saving a snapshot of your file with a note describing what you changed. A <strong>push</strong> sends those saved snapshots from your computer up to GitHub. Commit = save, push = upload. On github.com you commit and push in one click. With GitHub Desktop you commit first, then click push.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-num">Q4.</span> If I edit my HTML in Claude, how does the change actually reach my live site?</div>
+        <button class="qa-toggle" onclick="qaToggle(this)">Show Answer</button>
+        <div class="qa-a">Claude gives you back the updated HTML. You save it over your local <code>index.html</code>. You commit and push from GitHub Desktop. Vercel sees the push, rebuilds, and your live URL updates in about 20 seconds. The chain is: Claude → your file → GitHub → Vercel → live.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-num">Q5.</span> Why are we using a booking link instead of building a calendar?</div>
+        <button class="qa-toggle" onclick="qaToggle(this)">Show Answer</button>
+        <div class="qa-a">Because Cal.com already handles the hard parts: timezone math, conflict detection, Google Calendar sync, email confirmations, reminders. Building that yourself is a project in itself. The button approach gives you 95% of the value in 5 minutes. You can upgrade to the embed or the API later.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-num">Q6.</span> What do I do if Vercel says my deploy failed?</div>
+        <button class="qa-toggle" onclick="qaToggle(this)">Show Answer</button>
+        <div class="qa-a">Click the failed deploy to see the error. 90% of the time it's because the file isn't named <code>index.html</code> exactly (case-sensitive, no extra spaces). Other common cause: the repo is empty. Fix the filename, commit again, Vercel auto-retries. If you're stuck, screenshot the error and drop it in Skool.</div>
+      </div>
+    </div>
+
+    <div class="hw">
+      <div class="hw-label">📝 Lock-In Homework</div>
+      <ul class="hw-list">
+        <li>Get your site live on Vercel with a working URL by the end of tonight</li>
+        <li>Add at least 2 of the 4 power sections (booking, email, portfolio, beacons)</li>
+        <li>Install GitHub Desktop and successfully push one edit from your computer</li>
+        <li>Drop your live URL plus a screenshot in the Skool community for the cohort to see</li>
+        <li>Bonus: try Prompt 1 through Prompt 4 in order and get all four sections shipped</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ───── LIVE DEMO: Booking + Email Capture ───── -->
+<div class="sc reveal" style="border-color:rgba(64,255,120,.3);box-shadow:0 0 0 1px rgba(64,255,120,.05) inset">
+  <div class="sc-label sl-g">🟢 LIVE · TRY IT RIGHT NOW</div>
+  <div class="sc-title-wrap"><div class="sc-title">Book a Call + Stay in the Loop</div></div>
+  <div class="sc-body">
+    <p>The two prompts above (Booking + Email Capture) — here they are running live on this page. Same exact pattern you'll paste into your own site tonight.</p>
+
+    <div style="text-align:center;padding:26px 0 10px;max-width:600px;margin:0 auto">
+      <div style="font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1.35rem,3vw,1.7rem);margin-bottom:8px;letter-spacing:-.015em">Book a Call</div>
+      <p style="font-size:.92rem;color:rgba(240,242,245,.7);margin-bottom:18px;line-height:1.6">Grab a 1-on-1 with Desi to talk vibe coding, your current build, or where to start.</p>
+      <a class="cta-btn" href="https://calendar.app.google/LrxugTUvBtdfa5V88" target="_blank" rel="noopener">Book Your Call →</a>
+    </div>
+
+    <div class="div"></div>
+
+    <div style="max-width:520px;margin:0 auto;text-align:center;padding:10px 0 6px">
+      <div style="font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1.35rem,3vw,1.7rem);margin-bottom:8px;letter-spacing:-.015em">Stay in the Loop</div>
+      <p style="font-size:.92rem;color:rgba(240,242,245,.7);margin-bottom:14px;line-height:1.6">Drop your email for the next Percolator drop + class notes the minute they ship.</p>
+      <iframe data-tally-src="https://tally.so/embed/q4Jdvg?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="180" frameborder="0" marginheight="0" marginwidth="0" title="Subscribe"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="cta reveal">
+  <div class="cta-title">One Link. Tonight. No Excuses.</div>
+  <div class="cta-body">If you finish the session without a Vercel URL to show, the night didn't count. Everything else is bonus. Ship the URL first.</div>
+  <a class="cta-btn" href="https://beacons.ai/dbcreations">All DA Resources →</a>
+</div>
+
+<footer><strong style="color:var(--green);">Digital Alchemy Academy</strong> · DB Creations LLC · <a href="https://beacons.ai/dbcreations" style="color:var(--green);">beacons.ai/dbcreations</a> · <a href="https://digitalalchemy.dev" style="color:var(--green);">digitalalchemy.dev</a><br><br><span style="opacity:.3;">The Percolator · Tonight's Build · Landing → Live Website</span></footer>
+
+</div>
+
+<div id="toast">✓ COPIED TO CLIPBOARD</div>
+
+<script>
+function copyPrompt(btn){
+  const block=btn.closest('.prompt');
+  const text=block.querySelector('.prompt-body').innerText.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ COPIED';btn.classList.add('ok');
+    const toast=document.getElementById('toast');toast.classList.add('show');
+    setTimeout(()=>{btn.textContent='COPY';btn.classList.remove('ok');toast.classList.remove('show');},2200);
+  });
+}
+function qaToggle(btn){
+  const item=btn.closest('.qa-item');
+  const ans=item.querySelector('.qa-a');
+  const open=ans.classList.toggle('open');
+  item.classList.toggle('open',open);
+  btn.classList.toggle('open',open);
+  btn.textContent=open?'Hide Answer':'Show Answer';
+}
+
+/* Scroll progress bar */
+const sp=document.querySelector('.scroll-progress');
+function updateProgress(){
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  const pct=max>0?(h.scrollTop/max)*100:0;
+  sp.style.width=pct+'%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+updateProgress();
+
+/* Reveal on scroll */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      if(e.target.classList.contains('timeline')){
+        e.target.style.setProperty('--progress','1');
+      }
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal,.timeline').forEach(el=>io.observe(el));
+</script>
+<script src="https://tally.so/widgets/embed.js"></script>
+</body>
+</html>
